@@ -1,0 +1,14 @@
+[Unit]
+Description=OpenAI Embeddings Proxy for OpenClaw
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/opt/openclaw/openai-embeddings-proxy.py
+Restart=always
+RestartSec=3
+User=openclaw
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
